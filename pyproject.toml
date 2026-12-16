@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-server-attestation-verifier"
+version = "0.1.0"
+description = "Signs canonical MCP schema lockfiles with SHA-256 and HMAC-SHA256 to detect silent runtime rug-pull mutations."
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [
+    {name = "Ejaj Mahmud", email = "dev@ejajmahmud.com"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+dependencies = []
+
+[project.scripts]
+mcp-server-attestation-verifier = "mcp_server_attestation_verifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mcp_server_attestation_verifier*"]
